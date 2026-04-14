@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Монгол Номын Дэлгүүр</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f7fb;--bg2:#eaf0f8;--surface:#ffffff;--surface2:#f0f5fc;
+  --blue:#1a6bde;--blue-lt:#e8f0fe;--blue-dk:#1254b5;
+  --teal:#0abf8a;--teal-lt:#e0faf3;--red:#e84545;
+  --gold:#f0a500;--gold-lt:#fff8e6;
+  --text:#111827;--text2:#4b5e75;--text3:#94a3b8;--border:#dce6f0;
+  --shadow:0 2px 12px rgba(26,107,222,0.08);
+  --shadow-lg:0 8px 32px rgba(26,107,222,0.13);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;}
+nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.96);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 2.5rem;display:flex;align-items:center;justify-content:space-between;height:66px;box-shadow:0 2px 16px rgba(26,107,222,0.07);}
+.nav-brand{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:700;color:var(--text);text-decoration:none;display:flex;align-items:center;gap:0.5rem;}
+.nav-brand .accent{color:var(--blue);}
+.nav-links{display:flex;gap:0.3rem;}
+.nav-links a{color:var(--text2);text-decoration:none;padding:0.4rem 1rem;border-radius:8px;font-size:0.88rem;font-weight:500;transition:all 0.18s;}
+.nav-links a:hover,.nav-links a.active{color:var(--blue);background:var(--blue-lt);}
+.nav-links a.active{font-weight:600;}
+.nav-right{display:flex;align-items:center;gap:0.8rem;}
+.search-box{display:flex;align-items:center;background:var(--bg2);border:1.5px solid var(--border);border-radius:10px;padding:0.42rem 1rem;gap:0.5rem;transition:border-color 0.2s,box-shadow 0.2s;}
+.search-box:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(26,107,222,0.1);}
+.search-box input{background:none;border:none;outline:none;color:var(--text);font-size:0.88rem;width:190px;font-family:'Plus Jakarta Sans',sans-serif;}
+.search-box input::placeholder{color:var(--text3);}
+.search-icon{color:var(--text3);font-size:0.95rem;}
+.cart-btn{position:relative;background:var(--blue);color:#fff;border:none;border-radius:10px;padding:0.48rem 1.2rem;font-size:0.88rem;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:0.5rem;transition:background 0.18s,transform 0.15s;font-family:'Plus Jakarta Sans',sans-serif;box-shadow:0 2px 8px rgba(26,107,222,0.25);}
+.cart-btn:hover{background:var(--blue-dk);transform:translateY(-1px);}
+.cart-count{position:absolute;top:-7px;right:-7px;background:var(--red);color:#fff;font-size:0.68rem;font-weight:700;width:19px;height:19px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid #fff;transition:transform 0.3s cubic-bezier(.36,.07,.19,.97);}
+.cart-count.bump{transform:scale(1.45);}
+.hero{position:relative;overflow:hidden;padding:4.5rem 2.5rem 3.5rem;text-align:center;background:linear-gradient(160deg,#e8f0fe 0%,#f0f7ff 50%,#f4f7fb 100%);border-bottom:1px solid var(--border);}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 65% 55% at 50% 0%,rgba(26,107,222,0.07) 0%,transparent 70%);pointer-events:none;}
+.hero-tag{display:inline-flex;align-items:center;gap:0.4rem;background:var(--blue-lt);color:var(--blue);border:1px solid rgba(26,107,222,0.2);padding:0.3rem 1rem;border-radius:999px;font-size:0.78rem;font-weight:700;letter-spacing:0.8px;margin-bottom:1.3rem;text-transform:uppercase;}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:900;line-height:1.13;margin-bottom:0.9rem;color:var(--text);}
+.hero h1 em{color:var(--blue);font-style:italic;}
+.hero p{color:var(--text2);font-size:1rem;margin-bottom:2rem;max-width:480px;margin-left:auto;margin-right:auto;}
+.hero-stats{display:inline-flex;gap:0;background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);}
+.hero-stat{padding:0.65rem 1.6rem;text-align:center;border-right:1px solid var(--border);}
+.hero-stat:last-child{border-right:none;}
+.hero-stat-num{font-size:1.25rem;font-weight:700;color:var(--blue);}
+.hero-stat-lbl{font-size:0.72rem;color:var(--text3);margin-top:0.1rem;}
+.filter-bar{padding:1rem 2.5rem;display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;background:var(--surface);border-bottom:1px solid var(--border);box-shadow:0 1px 4px rgba(0,0,0,0.04);}
+.filter-label{color:var(--text3);font-size:0.78rem;font-weight:700;margin-right:0.3rem;text-transform:uppercase;letter-spacing:0.6px;}
+.filter-btn{padding:0.35rem 1rem;border-radius:999px;border:1.5px solid var(--border);background:transparent;color:var(--text2);font-size:0.84rem;cursor:pointer;transition:all 0.18s;font-family:'Plus Jakarta Sans',sans-serif;font-weight:500;}
+.filter-btn:hover{border-color:var(--blue);color:var(--blue);background:var(--blue-lt);}
+.filter-btn.active{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600;}
+.sort-select{margin-left:auto;background:var(--bg2);border:1.5px solid var(--border);color:var(--text2);padding:0.38rem 0.9rem;border-radius:9px;font-size:0.84rem;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;outline:none;}
+.main-content{padding:2rem 2.5rem;}
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;}
+.section-title{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;}
+.section-title span{color:var(--blue);}
+.result-count{color:var(--text3);font-size:0.85rem;font-weight:500;background:var(--bg2);border:1px solid var(--border);padding:0.3rem 0.9rem;border-radius:999px;}
+.books-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1.4rem;margin-bottom:3rem;}
+.book-card{background:var(--surface);border:1.5px solid var(--border);border-radius:16px;overflow:hidden;cursor:pointer;position:relative;transition:transform 0.22s,box-shadow 0.22s,border-color 0.22s;}
+.book-card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(26,107,222,0.14),0 2px 8px rgba(0,0,0,0.06);border-color:rgba(26,107,222,0.35);}
+.book-img-wrap{position:relative;overflow:hidden;height:230px;background:var(--bg2);}
+.book-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform 0.4s ease;}
+.book-card:hover .book-img-wrap img{transform:scale(1.06);}
+.book-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(17,24,39,0.75) 0%,transparent 55%);opacity:0;transition:opacity 0.25s;display:flex;align-items:flex-end;justify-content:center;padding-bottom:1rem;}
+.book-card:hover .book-overlay{opacity:1;}
+.quick-add{background:var(--blue);color:#fff;border:none;border-radius:9px;padding:0.5rem 1.3rem;font-size:0.82rem;font-weight:600;cursor:pointer;transform:translateY(12px);transition:transform 0.28s;font-family:'Plus Jakarta Sans',sans-serif;}
+.book-card:hover .quick-add{transform:translateY(0);}
+.book-badge{position:absolute;top:10px;left:10px;background:var(--gold);color:#fff;font-size:0.67rem;font-weight:700;padding:0.22rem 0.6rem;border-radius:6px;text-transform:uppercase;letter-spacing:0.4px;}
+.book-badge.new{background:var(--teal);}
+.book-badge.best{background:var(--red);}
+.book-body{padding:1rem;}
+.stars{color:var(--gold);font-size:0.75rem;margin-bottom:0.35rem;letter-spacing:1px;}
+.book-title{font-family:'Playfair Display',serif;font-size:0.95rem;font-weight:700;margin-bottom:0.25rem;line-height:1.35;color:var(--text);}
+.book-author{color:var(--text3);font-size:0.77rem;margin-bottom:0.75rem;}
+.book-footer{display:flex;align-items:center;justify-content:space-between;gap:0.5rem;}
+.book-price{color:var(--blue);font-size:1rem;font-weight:700;}
+.add-btn{background:var(--blue-lt);border:1.5px solid rgba(26,107,222,0.2);color:var(--blue);border-radius:8px;padding:0.33rem 0.75rem;font-size:0.78rem;cursor:pointer;transition:all 0.18s;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;white-space:nowrap;}
+.add-btn:hover{background:var(--blue);border-color:var(--blue);color:#fff;}
+.add-btn.added{background:var(--teal);border-color:var(--teal);color:#fff;}
+.cart-overlay{position:fixed;inset:0;background:rgba(17,24,39,0.35);z-index:200;opacity:0;pointer-events:none;transition:opacity 0.3s;backdrop-filter:blur(4px);}
+.cart-overlay.open{opacity:1;pointer-events:all;}
+.cart-sidebar{position:fixed;top:0;right:0;bottom:0;width:390px;max-width:96vw;background:var(--surface);border-left:1.5px solid var(--border);z-index:201;display:flex;flex-direction:column;transform:translateX(100%);transition:transform 0.35s cubic-bezier(0.4,0,0.2,1);box-shadow:-16px 0 48px rgba(26,107,222,0.12);}
+.cart-sidebar.open{transform:translateX(0);}
+.cart-header{padding:1.4rem 1.5rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:var(--bg2);}
+.cart-header h2{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;}
+.cart-close{background:var(--surface);border:1.5px solid var(--border);color:var(--text2);width:36px;height:36px;border-radius:9px;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:all 0.18s;}
+.cart-close:hover{background:var(--red);border-color:var(--red);color:#fff;}
+.cart-items{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:0.75rem;}
+.cart-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--text3);gap:0.8rem;padding:2rem;}
+.cart-empty-icon{font-size:2.8rem;}
+.cart-item{background:var(--bg2);border:1.5px solid var(--border);border-radius:12px;padding:0.85rem;display:flex;gap:0.8rem;align-items:center;animation:slideIn 0.3s ease;}
+@keyframes slideIn{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:translateX(0)}}
+.cart-item-img{width:52px;height:68px;object-fit:cover;border-radius:7px;border:1px solid var(--border);}
+.cart-item-info{flex:1;}
+.cart-item-title{font-size:0.84rem;font-weight:600;margin-bottom:0.2rem;color:var(--text);}
+.cart-item-price{color:var(--blue);font-size:0.84rem;font-weight:700;}
+.cart-item-qty{display:flex;align-items:center;gap:0.45rem;margin-top:0.4rem;}
+.qty-btn{background:var(--surface);border:1.5px solid var(--border);color:var(--text);width:26px;height:26px;border-radius:7px;cursor:pointer;font-size:0.9rem;display:flex;align-items:center;justify-content:center;transition:all 0.15s;}
+.qty-btn:hover{background:var(--blue);border-color:var(--blue);color:#fff;}
+.qty-num{font-size:0.85rem;font-weight:700;min-width:22px;text-align:center;color:var(--text);}
+.cart-remove{background:none;border:none;color:var(--text3);cursor:pointer;font-size:1rem;padding:0.2rem;transition:color 0.18s;}
+.cart-remove:hover{color:var(--red);}
+.cart-footer{border-top:1.5px solid var(--border);padding:1.3rem 1.5rem;background:var(--bg2);}
+.cart-total{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;}
+.cart-total-label{color:var(--text2);font-size:0.9rem;font-weight:500;}
+.cart-total-price{font-family:'Playfair Display',serif;font-size:1.45rem;font-weight:700;color:var(--blue);}
+.checkout-btn{width:100%;padding:0.9rem;background:linear-gradient(135deg,var(--blue) 0%,var(--blue-dk) 100%);color:#fff;border:none;border-radius:12px;font-size:0.94rem;font-weight:700;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:opacity 0.2s,transform 0.15s;box-shadow:0 4px 16px rgba(26,107,222,0.3);}
+.checkout-btn:hover{opacity:0.93;transform:translateY(-1px);}
+.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(110px);background:var(--surface);border:1.5px solid var(--border);border-left:3px solid var(--teal);padding:0.8rem 1.5rem;border-radius:11px;font-size:0.87rem;font-weight:500;color:var(--text);z-index:400;box-shadow:0 8px 28px rgba(0,0,0,0.12);transition:transform 0.38s cubic-bezier(0.4,0,0.2,1);white-space:nowrap;}
+.toast.show{transform:translateX(-50%) translateY(0);}
+.modal-overlay{position:fixed;inset:0;background:rgba(17,24,39,0.55);z-index:300;opacity:0;pointer-events:none;transition:opacity 0.28s;display:flex;align-items:center;justify-content:center;padding:1rem;backdrop-filter:blur(8px);}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.modal{background:var(--surface);border:1.5px solid var(--border);border-radius:22px;max-width:560px;width:100%;max-height:92vh;overflow-y:auto;transform:scale(0.93);transition:transform 0.28s cubic-bezier(0.4,0,0.2,1);box-shadow:0 32px 80px rgba(17,24,39,0.22);}
+.modal-overlay.open .modal{transform:scale(1);}
+.modal-img{width:100%;height:260px;object-fit:cover;border-radius:18px 18px 0 0;}
+.modal-body{padding:1.5rem;}
+.modal-badge{display:inline-block;background:var(--gold-lt);color:var(--gold);border:1px solid rgba(240,165,0,0.25);padding:0.25rem 0.85rem;border-radius:999px;font-size:0.76rem;font-weight:700;margin-bottom:1rem;text-transform:uppercase;letter-spacing:0.5px;}
+.modal-title{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;margin-bottom:0.3rem;color:var(--text);}
+.modal-author{color:var(--text3);font-size:0.84rem;margin-bottom:1rem;}
+.modal-desc{color:var(--text2);font-size:0.9rem;line-height:1.72;margin-bottom:1.2rem;}
+.modal-meta{display:flex;gap:0.8rem;margin-bottom:1.4rem;flex-wrap:wrap;}
+.modal-meta-item{background:var(--bg2);border:1px solid var(--border);border-radius:9px;padding:0.4rem 1rem;}
+.modal-meta-label{font-size:0.68rem;color:var(--text3);text-transform:uppercase;letter-spacing:0.5px;}
+.modal-meta-val{font-size:0.87rem;font-weight:700;margin-top:0.1rem;color:var(--text);}
+.modal-footer{display:flex;align-items:center;gap:0.8rem;flex-wrap:wrap;}
+.modal-price{font-family:'Playfair Display',serif;font-size:1.75rem;font-weight:900;color:var(--blue);margin-right:auto;}
+.modal-add-btn{padding:0.75rem 1.5rem;background:var(--blue);color:#fff;border:none;border-radius:10px;font-size:0.9rem;font-weight:700;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:background 0.18s;box-shadow:0 2px 10px rgba(26,107,222,0.25);}
+.modal-add-btn:hover{background:var(--blue-dk);}
+.modal-close-btn{background:var(--bg2);border:1.5px solid var(--border);color:var(--text2);border-radius:10px;padding:0.75rem 1.1rem;cursor:pointer;font-size:0.9rem;font-family:'Plus Jakarta Sans',sans-serif;transition:all 0.18s;}
+.modal-close-btn:hover{border-color:var(--red);color:var(--red);}
+.form-input{width:100%;padding:0.75rem 1rem;background:var(--bg2);border:1.5px solid var(--border);border-radius:10px;color:var(--text);font-size:0.9rem;outline:none;font-family:'Plus Jakarta Sans',sans-serif;transition:border-color 0.18s;margin-bottom:0.8rem;}
+.form-input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(26,107,222,0.1);}
+footer{border-top:1px solid var(--border);background:var(--surface);padding:1.8rem 2.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;}
+.footer-brand{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;}
+.footer-brand span{color:var(--blue);}
+.footer-text{color:var(--text3);font-size:0.83rem;}
+@media(max-width:640px){nav{padding:0 1rem;}.search-box{display:none;}.main-content{padding:1rem;}.hero{padding:2.5rem 1rem 2rem;}.books-grid{grid-template-columns:repeat(2,1fr);gap:0.9rem;}.filter-bar{padding:0.8rem 1rem;}.hero-stats{display:none;}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="nav-brand" href="#"> <span class="accent">Монгол</span> Ном</a>
+  <div class="nav-links">
+    <a href="#" class="active" onclick="showPage('home',this);return false;">Нүүр</a>
+    <a href="#" onclick="showPage('account',this);return false;">Аккаунт</a>
+    <a href="#" onclick="showPage('help',this);return false;">Тусламж</a>
+    <a href="#" onclick="showPage('payment',this);return false;">Төлбөр</a>
+  </div>
+  <div class="nav-right">
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="Ном, зохиогч хайх..." oninput="filterBooks()">
+    </div>
+    <button class="cart-btn" onclick="toggleCart()">
+      🛒 Сагс <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</nav>
+
+<div id="page-home">
+  <section class="hero">
+    <div class="hero-tag">🇲🇳 Шилдэг Номын Цуглуулга</div>
+    <h1>Монголын Түүхэн<br><em>Шилдэг 20 Ном</em></h1>
+    
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="hero-stat-num">20</div><div class="hero-stat-lbl">Шилдэг ном</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">5</div><div class="hero-stat-lbl">Төрөл</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">1–2 өдөр</div><div class="hero-stat-lbl">Хүргэлт</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">Төлбөр</div><div class="hero-stat-lbl">Төлбөр захиалга</div></div>
+    </div>
+  </section>
+  <div class="filter-bar">
+    <span class="filter-label">Төрөл:</span>
+    <button class="filter-btn active" onclick="setFilter('all',this)">Бүгд</button>
+    <button class="filter-btn" onclick="setFilter('history',this)">Түүх</button>
+    <button class="filter-btn" onclick="setFilter('empire',this)">Эзэнт гүрэн</button>
+    <button class="filter-btn" onclick="setFilter('modern',this)">Орчин үе</button>
+    <button class="filter-btn" onclick="setFilter('culture',this)">Соёл</button>
+    <button class="filter-btn" onclick="setFilter('biography',this)">Намтар</button>
+    <select class="sort-select" id="sortSelect" onchange="sortBooks()">
+      <option value="default">Ангилах: Анхдагч</option>
+      <option value="price-asc">Үнэ: Бага → Их</option>
+      <option value="price-desc">Үнэ: Их → Бага</option>
+      <option value="name">Нэр: А-Я</option>
+      <option value="stars">Үнэлгээ</option>
+    </select>
+  </div>
+  <main class="main-content">
+    <div class="section-header">
+      <h2 class="section-title">Онцлох <span>Номууд</span></h2>
+      <span class="result-count" id="resultCount">Нийт 20 ном</span>
+    </div>
+    <div class="books-grid" id="booksGrid"></div>
+  </main>
+  <footer>
+    <div class="footer-brand"> <span>Монгол</span> Номын Дэлгүүр</div>
+    <div class="footer-text">© 2025 — Бүх эрх хуулиар хамгаалагдсан</div>
+  </footer>
+</div>
+
+<div id="page-account" style="display:none;padding:3.5rem 2rem;text-align:center;">
+  <div style="max-width:480px;margin:auto;background:var(--surface);border:1.5px solid var(--border);border-radius:20px;padding:2.5rem;box-shadow:var(--shadow);">
+    <div style="font-size:2.8rem;margin-bottom:1rem;">👤</div>
+    <h2 style="font-family:'Playfair Display',serif;font-size:1.6rem;margin-bottom:0.4rem;">Нэвтрэх</h2>
+    <p style="color:var(--text2);margin-bottom:1.8rem;font-size:0.9rem;">Аккаунтдаа нэвтэрч захиалгаа хянана уу</p>
+    <input class="form-input" type="email" placeholder="И-мэйл хаяг">
+    <input class="form-input" type="password" placeholder="Нууц үг">
+    <button onclick="showToast('✅ Амжилттай нэвтэрлээ!')" style="width:100%;padding:0.85rem;background:var(--blue);color:#fff;border:none;border-radius:10px;font-size:0.95rem;font-weight:700;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;">Нэвтрэх</button>
+    <p style="color:var(--text3);font-size:0.82rem;margin-top:1.1rem;">Аккаунт байхгүй юу? <a href="#" style="color:var(--blue);font-weight:600;" onclick="showToast('Бүртгэл хуудас нээгдлээ');return false;">Бүртгүүлэх →</a></p>
+  </div>
+</div>
+
+<div id="page-help" style="display:none;padding:3.5rem 2rem;">
+  <div style="max-width:600px;margin:auto;">
+    <h2 style="font-family:'Playfair Display',serif;font-size:1.8rem;margin-bottom:1.5rem;">❓ Тусламж</h2>
+    <div style="display:flex;flex-direction:column;gap:1rem;">
+      <div style="background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:1.2rem;box-shadow:var(--shadow);"><h3 style="font-size:0.95rem;margin-bottom:0.4rem;color:var(--blue);">📦 Хүргэлт</h3><p style="color:var(--text2);font-size:0.88rem;line-height:1.6;">УБ хот доторх захиалга 1–2 хоног, орон нутаг 3–5 хоногт хүргэнэ.</p></div>
+      <div style="background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:1.2rem;box-shadow:var(--shadow);"><h3 style="font-size:0.95rem;margin-bottom:0.4rem;color:var(--blue);">💳 Төлбөр</h3><p style="color:var(--text2);font-size:0.88rem;line-height:1.6;">QPay, банкны картаар болон бэлнээр хүргэлтийн үед төлнө.</p></div>
+      <div style="background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:1.2rem;box-shadow:var(--shadow);"><h3 style="font-size:0.95rem;margin-bottom:0.4rem;color:var(--blue);">🔄 Буцаалт</h3><p style="color:var(--text2);font-size:0.88rem;line-height:1.6;">Хүлээн авснаас хойш 7 хоногийн дотор буцааж болно.</p></div>
+      <div style="background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:1.2rem;box-shadow:var(--shadow);"><h3 style="font-size:0.95rem;margin-bottom:0.4rem;color:var(--blue);">📞 Холбоо барих</h3><p style="color:var(--text2);font-size:0.88rem;line-height:1.6;">Утас: +976 9900-0000 | И-мэйл: info@mongolbook.mn</p></div>
+    </div>
+  </div>
+</div>
+
+<div id="page-payment" style="display:none;padding:3.5rem 2rem;">
+  <div style="max-width:500px;margin:auto;">
+    <h2 style="font-family:'Playfair Display',serif;font-size:1.8rem;margin-bottom:1.5rem;">💳 Төлбөр хийх</h2>
+    <div style="background:var(--surface);border:1.5px solid var(--border);border-radius:16px;padding:1.8rem;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:0.8rem;">
+      <label style="color:var(--text2);font-size:0.84rem;font-weight:600;">Картын дугаар</label>
+      <input class="form-input" style="margin-bottom:0;" type="text" placeholder="0000 0000 0000 0000">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.8rem;">
+        <div><label style="color:var(--text2);font-size:0.84rem;font-weight:600;display:block;margin-bottom:0.4rem;">Дуусах огноо</label><input class="form-input" style="margin-bottom:0;" type="text" placeholder="MM/YY"></div>
+        <div><label style="color:var(--text2);font-size:0.84rem;font-weight:600;display:block;margin-bottom:0.4rem;">CVV</label><input class="form-input" style="margin-bottom:0;" type="text" placeholder="•••"></div>
+      </div>
+      <button onclick="showToast('✅ Төлбөр амжилттай!')" style="margin-top:0.4rem;padding:0.9rem;background:var(--teal);color:#fff;border:none;border-radius:11px;font-size:0.95rem;font-weight:700;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;">Төлбөр баталгаажуулах</button>
+      <div style="text-align:center;color:var(--text3);font-size:0.82rem;">🔒 SSL аюулгүй &nbsp;|&nbsp; 🏦 QPay &nbsp;|&nbsp; 💳 Visa/Mastercard</div>
+    </div>
+  </div>
+</div>
+
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h2>🛒 Миний Сагс</h2>
+    <button class="cart-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty"><div class="cart-empty-icon">🛒</div><p style="font-weight:600;">Сагс хоосон байна</p><small style="color:var(--text3);">Ном сонгоод нэмнэ үү</small></div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total"><span class="cart-total-label">Нийт дүн:</span><span class="cart-total-price" id="cartTotal">₮0</span></div>
+    <button class="checkout-btn" onclick="checkout()">Захиалга баталгаажуулах →</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal" id="bookModal">
+    <img id="modalImg" src="" alt="" class="modal-img">
+    <div class="modal-body">
+      <div class="modal-badge" id="modalBadge"></div>
+      <h2 class="modal-title" id="modalTitle"></h2>
+      <p class="modal-author" id="modalAuthor"></p>
+      <p class="modal-desc" id="modalDesc"></p>
+      <div class="modal-meta">
+        <div class="modal-meta-item"><div class="modal-meta-label">Жанр</div><div class="modal-meta-val" id="modalGenre"></div></div>
+        <div class="modal-meta-item"><div class="modal-meta-label">Хуудас</div><div class="modal-meta-val" id="modalPages"></div></div>
+        <div class="modal-meta-item"><div class="modal-meta-label">Хэл</div><div class="modal-meta-val">Монгол</div></div>
+        <div class="modal-meta-item"><div class="modal-meta-label">Үнэлгээ</div><div class="modal-meta-val" id="modalStars"></div></div>
+      </div>
+      <div class="modal-footer">
+        <div class="modal-price" id="modalPrice"></div>
+        <button class="modal-close-btn" onclick="closeModal()">Хаах</button>
+        <button class="modal-add-btn" id="modalAddBtn" onclick="addFromModal()">🛒 Сагсанд нэмэх</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const BOOKS=[
+  {id:1, title:"Монголын Нууц Товчоо",       author:"Аноним, XIII зуун",    price:25000,img:"img/img1.jpg",category:"history",  badge:"Хамгийн алдартай",badgeType:"",   pages:200,desc:"Монголын хамгийн эртний бичгийн дурсгал. Чингис хааны намтар болон Монголын нэгдлийн түүхийг хамгийн тод тусгасан эртний бүтээл.",stars:5},
+  {id:2, title:"Чингис Хаан",                author:"Д. Мөнхбаяр",         price:30000,img:"img/img2.jpg",category:"biography",badge:"Шинэ",           badgeType:"new", pages:450,desc:"Дэлхийн эзэн Чингис хааны амьдрал, дайн байлдаан, улс төрийн мэргэн ухааны тухай иж бүрэн судалгааны бүтээл.",stars:5},
+  {id:3, title:"Монголын Эзэнт Гүрэн",       author:"Т. Энхбаяр",          price:28000,img:"img/img3.jpg",category:"empire",   badge:"",             badgeType:"",   pages:380,desc:"XIII–XIV зуунд дэлхийн хамгийн том эзэнт гүрнийг байгуулсан Монголчуудын тухай баялаг баримт материал бүхий түүхэн судалгаа.",stars:4},
+  {id:4, title:"Хүннү Гүрэн",               author:"Б. Цэрэндорж",        price:22000,img:"img/img4.jpg",category:"history",  badge:"",             badgeType:"",   pages:280,desc:"Монголын өвөг дээдэс болох Хүннүчүүдийн түүх, соёл, цэрэг дайны ухааны тухай дэлгэрэнгүй судалгааны бүтээл.",stars:4},
+  {id:5, title:"Түрэгийн Хаант Улс",        author:"Г. Ганбаатар",        price:24000,img:"img/img5.jpg",category:"history",  badge:"",             badgeType:"",   pages:310,desc:"Монгол нутагт оршин тогтнож байсан Түрэгийн хаант улсын түүхийг нэгтгэсэн бүрэн гүйцэд бүтээл.",stars:3},
+  {id:6, title:"Юань Улс",                  author:"С. Батмөнх",          price:26000,img:"img/img6.jpg",category:"empire",   badge:"",             badgeType:"",   pages:420,desc:"Хубилай хааны байгуулсан Юань гүрний Хятад дахь захиргаа, соёл, улс төрийн тухай гүнзгий судалгаа.",stars:4},
+  {id:7, title:"Манжийн Үеийн Монгол",      author:"Д. Нямцэрэн",         price:23000,img:"img/img7.jpg",category:"modern",   badge:"",             badgeType:"",   pages:350,desc:"Манж Чин улсын эрхшээл доор байсан Монголчуудын амьдрал, тэмцэл, соёлын тухай түүхэн бүтээл.",stars:3},
+  {id:8, title:"1911 Оны Хувьсгал",         author:"Р. Болд",             price:27000,img:"img/img8.jpg",category:"modern",   badge:"",             badgeType:"",   pages:290,desc:"Монголын тусгаар тогтнолын хувьсгалын үйл явц, гол дүрүүд болон түүхэн үр дагаврын тухай дэлгэрэнгүй судалгаа.",stars:4},
+  {id:9, title:"Ардын Хувьсгал",            author:"Ж. Цэдэв",            price:25000,img:"img/img9.jpg",category:"modern",   badge:"Онцлох",       badgeType:"best",pages:370,desc:"1921 оны Ардын хувьсгалын түүх, тэр үеийн нийгмийн өөрчлөлт болон гол зүтгэлтнүүдийн тухай иж бүрэн бүтээл.",stars:5},
+  {id:10,title:"Социализмын Үе",             author:"О. Баярмаа",          price:22000,img:"img/img10.jpg",category:"modern",   badge:"",             badgeType:"",   pages:400,desc:"1921–1990 оны хооронд Монгол улсад оршин тогтносон социалист системийн түүх, ололт болон бэрхшээл.",stars:3},
+  {id:11,title:"Монголын Уран Зохиол",       author:"Ц. Дамдинсүрэн",      price:20000,img:"img/img11.jpg",category:"culture",  badge:"",             badgeType:"",   pages:250,desc:"Монголын уран зохиолын түүх, уламжлал болон алдарт зохиолчдын бүтээлийн тухай иж бүрэн судалгаа.",stars:4},
+  {id:12,title:"Монгол Бичиг",               author:"Д. Цэрэнпунцаг",      price:18000,img:"img/img12.jpg",category:"culture",  badge:"Бестселлер",   badgeType:"best",pages:180,desc:"Монгол уламжлалт бичгийн гарал үүсэл, хэрэглээ болон түүхийн тухай сонирхолтой тайлбар бүхий иж бүрэн ном.",stars:5},
+  {id:13,title:"Монголын Нүүдлийн Соёл",    author:"Б. Галбаатар",        price:29000,img:"img/img13.jpg",category:"culture",  badge:"",             badgeType:"",   pages:340,desc:"Монгол нүүдэлчдийн өвөрмөц амьдралын хэв маяг, зан заншил болон соёлын уламжлалыг нэгтгэсэн өргөн хүрээний бүтээл.",stars:4},
+  {id:14,title:"Богд Хааны Засаг",          author:"Л. Дашням",           price:24000,img:"img/img14.jpg",category:"modern",   badge:"",             badgeType:"",   pages:300,desc:"1911–1924 оны хооронд Монгол улсыг удирдсан VIII Богд Хааны засгийн газрын тухай нарийвчилсан түүхэн судалгаа.",stars:3},
+  {id:15,title:"Монголын Уул Нуруу",        author:"Д. Ганзориг",         price:21000,img:"img/img15.jpg",category:"culture",  badge:"",             badgeType:"",   pages:220,desc:"Монгол орны уул нуруу, газар зүй болон байгалийн үзэсгэлэнт газруудын тухай өнгөт зурган тайлбар бүхий ном.",stars:4},
+  {id:16,title:"Хубилай Хааны Монгол",      author:"Г. Батсайхан",        price:32000,img:"img/img16.jpg",category:"empire",   badge:"Шинэ",         badgeType:"new", pages:490,desc:"Хубилай хааны засаглал, Юань гүрний байгуулалт болон Дорнод Азийн улс төр, соёлд үзүүлсэн нөлөөний тухай судалгаа.",stars:5},
+  {id:17,title:"Сүхбаатарын Намтар",        author:"Ж. Болдбаатар",       price:19000,img:"img/img17.jpg",category:"biography",badge:"",             badgeType:"",   pages:260,desc:"Ардын хувьсгалын баатар Д. Сүхбаатарын амьдрал, тэмцэл болон Монголын тусгаар тогтнолд оруулсан хувь нэмрийн тухай.",stars:4},
+  {id:18,title:"Монголын Эмэгтэйчүүд",     author:"Н. Оюунцэцэг",        price:23000,img:"img/img18.jpg",category:"culture",  badge:"",             badgeType:"",   pages:300,desc:"Монголын түүхэн дэх эмэгтэйчүүдийн үүрэг, хатан хаадуудын засаглал болон нийгэмд эзлэх байр суурийн тухай судалгаа.",stars:4},
+  {id:19,title:"Тал нутгийн Стратеги",     author:"Б. Мөнхзул",          price:26000,img:"img/img19.jpg",category:"history",  badge:"",             badgeType:"",   pages:350,desc:"Монголын нүүдэлчдийн цэрэг стратеги, байлдааны тактик болон дэлхийг эзлэн авсан дайнуудын тухай дэлгэрэнгүй судалгаа.",stars:5},
+  {id:20,title:"Монголын Шашин Соёл",      author:"Д. Пүрэвсүрэн",       price:20000,img:"img/img20.jpg",category:"culture",  badge:"",             badgeType:"",   pages:280,desc:"Монголын буддын шашны уламжлал, Богд хүрээний түүх болон оюун санааны өвийн тухай зурган баялаг иж бүрэн бүтээл.",stars:4},
+];
+
+let cart=JSON.parse(localStorage.getItem('mn_cart')||'[]');
+let currentFilter='all',currentSort='default',searchQuery='',modalBookId=null;
+renderBooks();updateCartUI();
+
+function getFilteredBooks(){
+  let b=[...BOOKS];
+  if(currentFilter!=='all')b=b.filter(x=>x.category===currentFilter);
+  if(searchQuery){const q=searchQuery.toLowerCase();b=b.filter(x=>x.title.toLowerCase().includes(q)||x.author.toLowerCase().includes(q));}
+  if(currentSort==='price-asc')b.sort((a,x)=>a.price-x.price);
+  if(currentSort==='price-desc')b.sort((a,x)=>x.price-a.price);
+  if(currentSort==='name')b.sort((a,x)=>a.title.localeCompare(x.title));
+  if(currentSort==='stars')b.sort((a,x)=>x.stars-a.stars);
+  return b;
+}
+function renderBooks(){
+  const books=getFilteredBooks();
+  const grid=document.getElementById('booksGrid');
+  document.getElementById('resultCount').textContent=`Нийт ${books.length} ном`;
+  if(!books.length){grid.innerHTML=`<div style="grid-column:1/-1;text-align:center;padding:4rem;color:var(--text3);"><div style="font-size:3rem;margin-bottom:1rem;">📭</div><p style="font-weight:600;">Хайлтын үр дүн олдсонгүй</p></div>`;return;}
+  grid.innerHTML=books.map(book=>{
+    const inCart=cart.find(c=>c.id===book.id);
+    const stars='★'.repeat(book.stars)+'☆'.repeat(5-book.stars);
+    return `<div class="book-card" onclick="openModal(${book.id})">
+      <div class="book-img-wrap">
+        <img src="${book.img}" alt="${book.title}" loading="lazy">
+        ${book.badge?`<span class="book-badge ${book.badgeType}">${book.badge}</span>`:''}
+        <div class="book-overlay"><button class="quick-add" onclick="event.stopPropagation();addToCart(${book.id})">${inCart?'✓ Нэмэгдсэн':'+ Сагсанд нэмэх'}</button></div>
+      </div>
+      <div class="book-body">
+        <div class="stars">${stars}</div>
+        <div class="book-title">${book.title}</div>
+        <div class="book-author">${book.author}</div>
+        <div class="book-footer">
+          <span class="book-price">₮${book.price.toLocaleString()}</span>
+          <button class="add-btn ${inCart?'added':''}" onclick="event.stopPropagation();addToCart(${book.id})">${inCart?'✓ Нэмсэн':'+ Нэмэх'}</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+function setFilter(cat,btn){currentFilter=cat;document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderBooks();}
+function sortBooks(){currentSort=document.getElementById('sortSelect').value;renderBooks();}
+function filterBooks(){searchQuery=document.getElementById('searchInput').value;renderBooks();}
+function addToCart(id){
+  const book=BOOKS.find(b=>b.id===id);
+  const ex=cart.find(c=>c.id===id);
+  if(ex)ex.qty++;else cart.push({...book,qty:1});
+  saveCart();updateCartUI();renderBooks();
+  showToast(`📚 "${book.title}" сагсанд нэмэгдлээ`);bumpCartCount();
+}
+function removeFromCart(id){cart=cart.filter(c=>c.id!==id);saveCart();updateCartUI();renderBooks();}
+function changeQty(id,d){const item=cart.find(c=>c.id===id);if(!item)return;item.qty+=d;if(item.qty<1){removeFromCart(id);return;}saveCart();updateCartUI();}
+function saveCart(){localStorage.setItem('mn_cart',JSON.stringify(cart));}
+function updateCartUI(){
+  const count=cart.reduce((s,c)=>s+c.qty,0);
+  const total=cart.reduce((s,c)=>s+c.price*c.qty,0);
+  document.getElementById('cartCount').textContent=count;
+  document.getElementById('cartTotal').textContent=`₮${total.toLocaleString()}`;
+  const con=document.getElementById('cartItems');
+  if(!cart.length){con.innerHTML=`<div class="cart-empty"><div class="cart-empty-icon">🛒</div><p style="font-weight:600;">Сагс хоосон байна</p><small style="color:var(--text3);">Ном сонгоод нэмнэ үү</small></div>`;return;}
+  con.innerHTML=cart.map(item=>`<div class="cart-item">
+    <img class="cart-item-img" src="${item.img}" alt="${item.title}">
+    <div class="cart-item-info">
+      <div class="cart-item-title">${item.title}</div>
+      <div class="cart-item-price">₮${item.price.toLocaleString()}</div>
+      <div class="cart-item-qty">
+        <button class="qty-btn" onclick="changeQty(${item.id},-1)">−</button>
+        <span class="qty-num">${item.qty}</span>
+        <button class="qty-btn" onclick="changeQty(${item.id},1)">+</button>
+      </div>
+    </div>
+    <button class="cart-remove" onclick="removeFromCart(${item.id})">🗑</button>
+  </div>`).join('');
+}
+function toggleCart(){const open=document.getElementById('cartSidebar').classList.toggle('open');document.getElementById('cartOverlay').classList.toggle('open',open);document.body.style.overflow=open?'hidden':'';}
+function bumpCartCount(){const el=document.getElementById('cartCount');el.classList.add('bump');setTimeout(()=>el.classList.remove('bump'),300);}
+function checkout(){
+  if(!cart.length){showToast('⚠️ Сагс хоосон байна!');return;}
+  const total=cart.reduce((s,c)=>s+c.price*c.qty,0);
+  showToast(`✅ Захиалга баталгаажлаа! ₮${total.toLocaleString()}`);
+  cart=[];saveCart();updateCartUI();renderBooks();toggleCart();
+}
+function openModal(id){
+  const book=BOOKS.find(b=>b.id===id);modalBookId=id;
+  const cn={history:'Түүх',empire:'Эзэнт гүрэн',modern:'Орчин үе',culture:'Соёл',biography:'Намтар'};
+  document.getElementById('modalImg').src=book.img;
+  document.getElementById('modalBadge').textContent=book.badge||cn[book.category];
+  document.getElementById('modalTitle').textContent=book.title;
+  document.getElementById('modalAuthor').textContent='✍️ '+book.author;
+  document.getElementById('modalDesc').textContent=book.desc;
+  document.getElementById('modalGenre').textContent=cn[book.category];
+  document.getElementById('modalPages').textContent=book.pages+' хуудас';
+  document.getElementById('modalPrice').textContent='₮'+book.price.toLocaleString();
+  document.getElementById('modalStars').textContent='★'.repeat(book.stars)+'☆'.repeat(5-book.stars);
+  const inCart=cart.find(c=>c.id===id);
+  const btn=document.getElementById('modalAddBtn');
+  btn.textContent=inCart?'✓ Сагсанд байна':'🛒 Сагсанд нэмэх';
+  btn.style.background=inCart?'var(--teal)':'';
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){document.getElementById('modalOverlay').classList.remove('open');document.body.style.overflow='';}
+function closeModalOutside(e){if(e.target===document.getElementById('modalOverlay'))closeModal();}
+function addFromModal(){if(modalBookId)addToCart(modalBookId);const btn=document.getElementById('modalAddBtn');btn.textContent='✓ Сагсанд байна';btn.style.background='var(--teal)';}
+function showPage(name,link){['home','account','help','payment'].forEach(p=>{document.getElementById('page-'+p).style.display=p===name?'':'none';});document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));if(link)link.classList.add('active');}
+let toastTimer;
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2800);}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();if(document.getElementById('cartSidebar').classList.contains('open'))toggleCart();}});
+</script>
+</body>
+</html>

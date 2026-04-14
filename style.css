@@ -1,0 +1,149 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    min-height: 100vh;
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: white;
+}
+
+/* MENU */
+.menu {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+}
+
+.menu li {
+    position: relative;
+    cursor: pointer;
+    color: white;
+}
+
+/* DROPDOWN FIX */
+.dropdown {
+    padding-bottom: 10px;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(20px);
+
+    border-radius: 12px;
+    padding: 10px;
+    min-width: 160px;
+
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: 0.3s;
+}
+
+.dropdown:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dropdown-menu p {
+    padding: 10px;
+    color: white;
+    border-radius: 8px;
+}
+
+.dropdown-menu p:hover {
+    background: #3399ff;
+    transform: translateX(5px);
+}
+
+/* HERO */
+.hero {
+    text-align: center;
+    padding: 60px;
+    color: white;
+}
+
+/* BOOK GRID */
+.books {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+    gap: 25px;
+    padding: 40px;
+}
+
+/* CARD */
+.card {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(20px);
+
+    border-radius: 20px;
+    padding: 15px;
+    text-align: center;
+
+    color: white;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+}
+
+/* IMAGE */
+.card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+/* BUTTON */
+button {
+    margin-top: 10px;
+    padding: 10px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: #66ccff;
+    color: #003366;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #3399ff;
+    color: white;
+}
